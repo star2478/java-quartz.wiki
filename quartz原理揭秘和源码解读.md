@@ -68,7 +68,7 @@ public class JobImpl implements Job {
 ```
 * quartz.properties（可选）
 
-```Java
+```XML
 #调度器名，默认名是QuartzScheduler
 org.quartz.scheduler.instanceName: TestQuartzScheduler
 
