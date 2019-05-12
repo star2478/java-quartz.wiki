@@ -26,7 +26,7 @@ quartz有竞品吗？有，那就是java Timer。quartz相对于java Timer的优
 
 * TestQuartz.java
 
-```
+```Java
 /**
  * 从当前时间开始，每隔2s执行一次JobImpl#execute()
  * @author hlx
@@ -56,7 +56,7 @@ public class TestQuartz {
 ```
 * JobImpl.java
 
-```
+```Java
 /**
  * @author hlx
  */
@@ -68,7 +68,7 @@ public class JobImpl implements Job {
 ```
 * quartz.properties（可选）
 
-```
+```Java
 #调度器名，默认名是QuartzScheduler
 org.quartz.scheduler.instanceName: TestQuartzScheduler
 
@@ -117,7 +117,7 @@ job由若干个`class`和`interface`实现。
 |jobDataMap|除了上面常规属性外，用户可以把任意kv数据存入jobDataMap，实现job属性的无限制扩展，执行job时可以使用这些属性数据。此属性的类型是`JobDataMap`，实现了`Serializable接口`，可做跨平台的序列化传输|
 
 ## JobBuilder类
-```
+```Java
 // 创建任务
 JobDetail jobDetail = JobBuilder.newJob(JobImpl.class).withIdentity("myJob", "jobGroup").build();
 ```
@@ -155,7 +155,7 @@ Trigger诸类保存了trigger所有属性，同job属性一样，了解trigger�
 
 
 ## TriggerBuilder类
-```
+```Java
 // 创建触发器
 // withIntervalInSeconds(2)表示每隔2s执行任务
   Date triggerDate = new Date();
@@ -170,7 +170,7 @@ scheduler主要由`StdScheduler类`、`Scheduler接口`、`StdSchedulerFactory�
 
 ![scheduler UML图](http://upload-images.jianshu.io/upload_images/2119886-afa28e681d6cf947.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
-```
+```Java
 // 创建调度器
   SchedulerFactory schedulerFactory = new StdSchedulerFactory();
   Scheduler scheduler = schedulerFactory.getScheduler();
@@ -184,7 +184,7 @@ scheduler主要由`StdScheduler类`、`Scheduler接口`、`StdSchedulerFactory�
 
 * StdSchedulerFactory.getScheduler()源码
 
-```
+```Java
 public Scheduler getScheduler() throws SchedulerException {
         // 读取quartz配置文件，未指定则顺序遍历各个path下的quartz.properties文件
         // 解析出quartz配置内容和环境变量，存入PropertiesParser对象
@@ -221,7 +221,7 @@ public Scheduler getScheduler() throws SchedulerException {
 
 * QuartzScheduler.scheduleJob(JobDetail, Trigger)源码
 
-```
+```Java
  public Date scheduleJob(JobDetail jobDetail,
             Trigger trigger) throws SchedulerException {
         // 检查调度器是否开启，如果关闭则throw异常到上层
@@ -250,7 +250,7 @@ public Scheduler getScheduler() throws SchedulerException {
 
 * QuartzScheduler.start()源码
 
-```
+```Java
 public void start() throws SchedulerException {
         ......
         // 这句最关键，作用是使调度器线程跳出一个无限循环，开始轮询所有trigger触发job
@@ -276,7 +276,7 @@ public void start() throws SchedulerException {
 ## 如何采用多线程进行任务调度
 * QuartzSchedulerThread.java
 
-```
+```Java
 // 调度器线程一旦启动，将一直运行此方法
 public void run() {
   ......
@@ -325,7 +325,7 @@ public void run() {
 
 * WorkerThread.java
 
-```
+```Java
 public void run(Runnable newRunnable) {
         synchronized(lock) {
             if(runnable != null) {
